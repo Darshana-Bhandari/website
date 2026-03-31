@@ -1,0 +1,160 @@
+/* General Styles */
+body {
+  font-family: "poppins", sans-serif;
+  line-height: 1.8;
+  color: #2c3e50;
+  background-color: #fafafa;
+  margin: 0;
+  padding: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: "poppins", sans-serif;
+}
+
+/* Main Container */
+main {
+  width: 1360px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.hero-section h1 {
+  color: #14213d;
+  font-size: 48px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.hero-section p {
+  color: #e46f6f;
+  font-size: 19.2px;
+  font-weight: 300;
+}
+
+/* About Tech Section */
+.about-tech {
+  padding: 48px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin: 32px auto;
+  width: 80%;
+  text-align: left;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* Added transition for hover */
+}
+
+.about-tech:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.about-tech h2 {
+  color: #14213d;
+  font-size: 2em;
+  margin-bottom: 16px;
+}
+
+.about-tech h3 {
+  color: #091f31;
+  font-size: 1.5em;
+  margin-top: 16px;
+}
+
+.about-tech p {
+  font-family: "poppins", sans-serif;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Website Cards */
+.website-card {
+  border: 1px solid #ddd;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.website-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.website-card h2 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  border-bottom: 2px solid #c9a959;
+  padding-bottom: 8px;
+}
+
+/* Analysis Section */
+.detailed-analysis {
+  padding: 48px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin: 32px auto;
+  width: 80%;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.detailed-analysis:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.analysis-text {
+  line-height: 1.8;
+}
+
+/* Comparison Section */
+.comparison-section {
+  padding: 32px;
+  text-align: center;
+}
+
+.comparison-table {
+  width: 80%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 19.2px;
+  text-align: left;
+  border: 1px solid #e5e5e5;
+}
+
+.comparison-table th {
+  background: #14213d;
+  color: white;
+  font-weight: 500;
+}
+
+.comparison-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+.analysis-content ul {
+  list-style: none;
+}
+
+/* Initial state: hidden */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* When in viewport */
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

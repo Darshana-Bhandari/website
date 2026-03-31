@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/product/product.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/cart/cart.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Vinyl&display=swap" rel="stylesheet" />
+    <title>Timekeepers</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon icon.png" />
+</head>
+<body>
+    <div class="container">
+        <div class="login-container">
+            <div class="login-box">
+                <button class="close-btn" id="closePopup">×</button>
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="input-container">
+                        <input type="email" id="username" placeholder="Username" required />
+                        <i class="fa fa-user"></i>
+                    </div>
+                    <div class="input-container">
+                        <input type="password" id="password" placeholder="Password" required />
+                        <i class="fa fa-lock"></i>
+                    </div>
+                    <div class="options">
+                        <label><input type="checkbox" /> Remember me</label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="login-btn">Login</button>
+                    <p>
+                        Don't have an account? <a href="#" class="register">Register</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+        <header class="header-file">
+            <div class="logo-image">
+                <a href="home.html" class="transition-link">
+                    <img src="images/logo.png" alt="Timekeepers Logo" />
+                </a>
+                <a href="home.html" class="transition-link">
+                    <h1>Timekeepers</h1>
+                </a>
+            </div>
+            <nav>
+                <a href="home.html" class="transition-link">Home</a>
+                <a href="products.html" class="transition-link">Products</a>
+                <a href="blog.html" class="transition-link">Blog</a>
+                <a href="research.html" class="transition-link">Research</a>
+                <a href="about.html" class="transition-link">About</a>
+                <a href="contact.html" class="transition-link">Contact</a>
+                <div class="icons">
+                    <div class="cart-icon">
+                        <a href="cart.html" id="cart-icon" class="transition-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#004aad">
+                                <path d="M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z" />
+                            </svg>
+                        </a>
+                        <div class="cart-items">0</div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- Cart Page Start -->
+        <div class="cart-box">
+            <div class="cart-items">
+                <div class="heading">
+                    <h1 class="cart">Cart Items</h1>
+                    <div class="total-price">
+                        <span>Total:</span>
+                        <span>0</span>
+                        <div class="checkout-container" style="display: none">
+                            <button class="checkout-button" id="checkout-button">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="inner-container">
+                    <!-- Dynamic cart items will be rendered here -->
+                </div>
+                <div class="empty-cart-message" style="display: none; text-align: center; margin-top: 20px">
+                    <p>Your cart is empty. Add some items!</p>
+                    <button class="shopnow" onclick="window.location.href = 'products.html'">Shop now</button>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="footer-section">
+                <div class="texts">
+                    <h4>TimeKeepers</h4>
+                    <p>Sundarharaicha-4, Morang, Nepal</p>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">Payment Options</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="#">Newsletter</a></li>
+                        <li>
+                            <input style="height: 30px; width: 300px; padding: 20px; border-radius: 10px; border: 1px solid #ccc;" type="email" name="email" placeholder="Enter Your Email Address" required />
+                            <a href="#">Subscribe</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TimeKeepers. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    <script src="javascript/cartscript.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cartItemsCounter = document.querySelector(".cart-items");
+
+            function updateCartCounter() {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartItemsCounter.textContent = totalItems;
+            }
+
+            updateCartCounter(); // Update counter on page load
+
+            // Call this function whenever the cart is updated
+            function saveCart(cart) {
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartCounter(); // Refresh the counter
+            }
+
+            // Example: If you add items to the cart on products.html
+            function addToCart(product) {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const existingProduct = cart.find((item) => item.name === product.name);
+
+                if (existingProduct) {
+                    existingProduct.quantity += 1;
+                } else {
+                    cart.push(product);
+                }
+
+                saveCart(cart);
+            }
+        });
+    </script>
+    <script src="javascript/script.js"></script>
+</body>
+</html>

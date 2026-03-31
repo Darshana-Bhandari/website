@@ -1,0 +1,111 @@
+main {
+  padding: 32px;
+  width: 80vw;
+  margin: 10vh auto;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+section {
+  margin-bottom: 15px;
+}
+
+.blog-container {
+  display: flex;
+  justify-content: space-around;
+}
+.blog-content {
+  width: 50%;
+}
+.blog-content p {
+  width: 50%;
+  height: fit-content;
+  font-size: 16px;
+  line-height: 30px;
+}
+h2 {
+  text-align: center;
+  color: black;
+  font-size: 24px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 8px;
+}
+
+article h3 {
+  margin-top: 0;
+  font-size: 22px;
+  color: #2c3e50;
+}
+
+article p {
+  color: #555;
+}
+
+#recent-posts img {
+  height: 250px;
+  border-radius: 5px;
+  margin: 16px 0;
+}
+#history img {
+  height: 200px;
+  border-radius: 5px;
+  margin: 16px 0;
+}
+
+#back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: firebrick;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 15px;
+  display: none;
+  cursor: pointer;
+  transition: background-color 5px;
+}
+
+#back-to-top:hover {
+  background-color: #c0392b;
+}
+
+.blog-foreground {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  color: white;
+  text-shadow: #555 2px 2px 2px;
+  line-height: 40px;
+  transition: all 0.3s ease-in-out;
+}
+
+.blog-foreground h1 {
+  margin-top: 40px;
+  font-size: 40px;
+  font-family: "Poppins", serif;
+  transition: all 0.3s ease-in-out;
+}
+
+.blog-foreground p {
+  font-size: 16px;
+  font-family: "Poppins", serif;
+  transition: all 0.3s ease-in-out;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* When in viewport */
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

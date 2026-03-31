@@ -1,0 +1,245 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "poppins", sans-serif;
+  scrollbar-width: none;
+}
+:root {
+  --color-secondary: #f2ece8;
+  --color-tertiary: #c7b7b3;
+}
+/* Apply a smooth fade effect to the page */
+body {
+  transition: opacity 0.3s ease-in-out;
+  opacity: 1;
+  font-family: "poppins", sans-serif;
+}
+
+body.fade-out {
+  opacity: 0;
+}
+.cart-icon {
+  display: flex;
+  width: fit-content;
+}
+.cart-icon .cart-items {
+  background-color: red;
+  height: 26px;
+  width: 26px;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 100%;
+  font-weight: bold;
+  margin-left: 40px;
+  color: white;
+}
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+.header-file {
+  top: 0;
+  position: fixed;
+  width: 100%;
+  height: 12vh;
+  background-color: #001219;
+  display: flex;
+  justify-content: space-between;
+  z-index: 100;
+}
+#cart-icon {
+  margin-top: 10px;
+  color: var(--color-secondary);
+  font-size: 2rem;
+  transition: all 0.3s ease-in-out;
+}
+#cart-icon:hover {
+  transition: none;
+  transform: scale(1.1);
+}
+.logo-image {
+  display: flex;
+  align-items: center;
+}
+.logo-image h1 {
+  color: var(--color-secondary);
+  font-size: 35px;
+  font-family: "poppins", serif;
+}
+.header-file a {
+  text-decoration: none;
+  color: var(--color-secondary);
+}
+.logo-image img {
+  height: 70px;
+  width: 70px;
+  margin-top: 12px;
+  transform: rotate(30deg) rotateZ(10deg);
+}
+.header-file nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.header-file nav a {
+  color: var(--color-secondary);
+  font-size: 16px;
+  font-weight: bold;
+  padding-right: 20px;
+  padding-left: 20px;
+  position: relative;
+  text-decoration: none;
+}
+
+.header-file nav a::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  bottom: 0px; /* Adjusts the position of the underline */
+  width: 0;
+  height: 2px;
+  background-color: #004aad;
+  transition: width 0.3s ease-in-out;
+}
+
+.header-file nav a:hover {
+  transform: scale(1.1);
+  transition: all 0.3s ease-in-out;
+}
+
+.header-file nav a:hover::after {
+  width: 70%; /* Expands the underline from left to right */
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10vw;
+}
+.icons,
+#cart-icon {
+  cursor: pointer;
+  margin-right: 40px;
+  width: auto;
+}
+#cart-icon:hover {
+  /* transform: scale(1.1); */
+  transition: all 0.3s ease-in-out;
+}
+#search-icon:hover {
+  transform: scale(1.1);
+  transition: all 0.3s ease-in-out;
+}
+.rubik-vinyl-regular {
+  font-family: "Rubik Vinyl", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+#type option {
+  color: black;
+}
+
+footer {
+  text-align: left;
+  padding: 32px;
+  background: #001219;
+  color: white;
+}
+.footer-section div p {
+  margin-top: 20px;
+}
+
+.footer-section {
+  margin-left: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-section div {
+  flex: 1;
+  margin-right: 20px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li a {
+  text-decoration: none;
+  color: #fff;
+  display: block;
+  margin-bottom: 10px;
+  padding: 20px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  margin-left: 20px;
+}
+.search-box {
+  position: relative;
+  height: 40px;
+}
+
+.search-box input {
+  background-color: black;
+  border: 0;
+  font-size: 16px;
+  color: white;
+  height: 40px;
+  width: 40px;
+  transition: width 0.8s ease;
+  border-top-right-radius: 25px;
+  border-bottom-right-radius: 25px;
+  border-top-left-radius: 25px;
+  border-bottom-left-radius: 25px;
+  border-bottom: solid 1px rgb(0, 0, 0);
+  box-shadow: rgba(84, 83, 83, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+.btn {
+  background-color: #001219;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  font-size: 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 41px;
+  width: 41px;
+  transition: 0.8s ease;
+  border-radius: 50%;
+}
+.btn:hover {
+  background-color: #001219;
+}
+.btn:focus,
+.input:focus {
+  outline: none;
+}
+.search-box.active .input {
+  width: 215px;
+  padding-left: 15px;
+}
+.search-box.active .btn {
+  transform: translateX(175px);
+  margin-left: 15px;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* When in viewport */
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,200 @@
+/* importing poppins font in css*/
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* styling products page main section */
+.products-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  margin-top: 20px;
+  width: 96%;
+  margin: 30px;
+  height: auto;
+}
+/* styling every card of products page */
+.products-container .product-card {
+  margin-top: 30px;
+  position: relative;
+  height: fit-content;
+  border-radius: 5px;
+  background-color: white;
+  padding: 0 12px 12px 12px;
+  width: 350px;
+  transition: transform 0.3s ease;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+.product-card:hover {
+  transform: scale(1.05);
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+/* styling add to cart button */
+.cart-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2; /* Ensure it is above other elements */
+}
+.product-card:hover .cart-button {
+  opacity: 1;
+}
+.cart-button .more {
+  background-color: #004aad; /* Adjust to fit your theme */
+  color: #fff;
+  border: none;
+  height: 60px;
+  width: 200px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 26px;
+  transition: background-color 0.3s ease;
+}
+.cart-button .more:hover {
+  background-color: #001219;
+}
+.name,
+.desc,
+.price {
+  margin: 10px 0;
+}
+/* styling the box where watch image is stored */
+.products-container .product-card .image-holder {
+  height: 300px;
+  width: 300px;
+  display: flex;
+  justify-self: center;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.products-container .product-card .image-holder img {
+  width: 500px;
+  height: 300px;
+}
+/* styling the box where watch details are stored */
+.products-container .product-card .details {
+  height: 30%;
+  width: 100%;
+}
+/* styling the watch name  */
+.products-container .product-card .details .name {
+  height: 36px;
+  width: 100%;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 30px;
+}
+.products-container .product-card .details .name p {
+  font-family: "poppins", serif;
+  color: #3a3a3a;
+}
+/* styling the watch description */
+.products-container .product-card .details .desc {
+  height: 40px;
+  width: 100%;
+  font-size: 14px;
+}
+.products-container .product-card .details .desc p {
+  font-family: "poppins", serif;
+  color: #898989;
+}
+/* styling the watch price */
+.products-container .product-card .details .price {
+  height: 30px;
+  width: 100%;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.products-container .product-card .details .price p {
+  font-family: "poppins", serif;
+  color: #3a3a3a;
+}
+
+/* Popup container */
+.popup-container {
+  display: none; /* Hidden by default */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  animation: show 0.3s ease-in-out forwards;
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px,
+    rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px,
+    rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+@keyframes show {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Popup content */
+.popup-cart {
+  background-color: white;
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  line-height: 100px;
+  flex-direction: column;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  width: 300px;
+}
+.popup-cart p {
+  font-family: "poppins", serif;
+  color: #3a3a3a;
+}
+
+/* OK button */
+.popup-button {
+  padding: 10px 40px;
+  width: fit-content;
+  border: none;
+  border-radius: 10px;
+  background-color: #004aad;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.popup-button:hover {
+  background-color: #001219;
+}
+.products-foreground {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.3s ease-out, transform 1s ease-out;
+}
+
+.products-foreground.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  font-family: "poppins", serif;
+}
+
+.container {
+  height: auto;
+}
+
+.contact-section {
+  display: flex;
+  justify-content: space-between;
+  padding: 40px 20px;
+}
+
+.contact-info {
+  flex: 1;
+  margin-right: 20px;
+  margin-left: 40px;
+  align-self: center;
+}
+
+.contact-section-top h2 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+.contact-info p {
+  margin-bottom: 20px;
+}
+
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-info ul li {
+  margin-bottom: 10px;
+  margin-left: 200px;
+  padding: 20px;
+}
+
+#contact-form {
+  flex: 1;
+
+  background-color: transparent;
+  backdrop-filter: blur(10px);
+}
+
+#contact-form form {
+  display: flex;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  padding: 10vh;
+  border-radius: 10px;
+  flex-direction: column;
+  margin-right: 150px;
+}
+
+#contact-form input,
+#contact-form textarea {
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: transparent;
+  border: 2px solid #000000;
+  border-radius: 4px;
+}
+
+textarea {
+  resize: none;
+}
+
+#contact-form button {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.about-product ul {
+  display: flex;
+  list-style-type: none;
+  justify-content: space-between;
+  background-color: antiquewhite;
+  padding: 50px;
+  margin-top: 10px;
+  margin-bottom: 12vh;
+}
+
+.about-product ul li {
+  margin: 10px;
+}
+
+.contact-section-top {
+  margin-top: 10vh;
+  text-align: center;
+  line-height: 50px;
+}
+
+.icon {
+  margin-right: 8px;
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* When in viewport */
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

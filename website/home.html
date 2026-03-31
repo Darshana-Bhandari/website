@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="css/product/product.css" />
+    <link rel="stylesheet" href="css/home/home.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Vinyl&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Timekeepers</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon icon.png" />
+    <!-- internal css -->
+    <style>
+        /* Initial Hidden State */
+        .card {
+            opacity: 0;
+            transition: all 1s ease-in-out;
+        }
+
+        /* Classic Watch Animation */
+        .card:first-child .name-box {
+            transform: translateX(100px); /* Text from Right */
+            opacity: 0;
+            transition: all 1s ease-in-out;
+        }
+
+        .card:first-child .image-box {
+            transform: translateX(-100px); /* Image from Left */
+            opacity: 0;
+            transition: all 1s ease-in-out 0.2s; /* Delay for staggered effect */
+        }
+
+        /* Contemporary Watch Animation */
+        .card:nth-child(2) .name-box {
+            transform: translateX(-100px); /* Text from Left */
+            opacity: 0;
+            transition: all 1s ease-in-out;
+        }
+
+        .card:nth-child(2) .image-box {
+            transform: translateX(100px); /* Image from Right */
+            opacity: 0;
+            transition: all 1s ease-in-out 0.2s;
+        }
+
+        /* Sports Watch Animation */
+        .card:nth-child(3) .name-box {
+            transform: translateX(-100px); /* Text from Left */
+            opacity: 0;
+            transition: all 1s ease-in-out;
+        }
+
+        .card:nth-child(3) .image-box {
+            transform: translateX(100px); /* Image from Right */
+            opacity: 0;
+            transition: all 1s ease-in-out 0.2s;
+        }
+
+        /* When in View, Apply Animation */
+        .card.animate {
+            opacity: 1;
+        }
+
+        .card.animate .name-box,
+        .card.animate .image-box {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .featured-container {
+            position: relative;
+            overflow: hidden; /* Ensures scrolling content is clipped */
+        }
+
+        .featured-card-holder {
+            display: flex;
+            overflow-x: hidden; /* Prevents horizontal scrolling via user interaction */
+            scroll-behavior: smooth; /* Smooth scrolling effect */
+        }
+
+        .featured-cards {
+            flex: 0 0 auto; /* Prevents cards from shrinking */
+            width: 100vw;
+            height: 100vh; /* Adjust card width */
+        }
+
+        .scroll-buttons {
+            text-align: center;
+            margin: 20px 0;
+            display: flex;
+            position: absolute;
+            gap: 89vw;
+            z-index: 2;
+            margin-top: 370px;
+        }
+
+        .scroll-buttons button {
+            background-color: rgba(128, 128, 128, 0.284);
+            color: white;
+            border: none;
+            padding: 17px 20px;
+            cursor: pointer;
+            border-radius: 100%;
+            margin: 0 5px;
+            font-size: 18px;
+        }
+
+        .scroll-buttons button:hover {
+            background-color: #01204a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header-file">
+            <div class="logo-image">
+                <a href="home.html" class="transition-link">
+                    <img src="images/logo.png" alt="logo" />
+                </a>
+                <a href="home.html" class="transition-link">
+                    <h1>Timekeepers</h1>
+                </a>
+            </div>
+            <nav>
+                <a href="home.html" class="transition-link" style="color: #004aad">Home</a>
+                <a href="products.html" class="transition-link">Products</a>
+                <a href="blog.html" class="transition-link">Blog</a>
+                <a href="research.html" class="transition-link">Research</a>
+                <a href="about.html" class="transition-link">About</a>
+                <a href="contact.html" class="transition-link">Contact</a>
+                <div class="icons">
+                    <div class="cart-icon">
+                        <a href="cart.html" id="cart-icon" class="transition-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#F2ECE8">
+                                <path d="M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z" />
+                            </svg>
+                        </a>
+                        <div class="cart-items">0</div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- end of header section -->
+        <!-- home page start -->
+        <div class="home-container">
+            <div class="hero-section">
+                <video src="images/homepage/hero-section.mp4" autoplay muted loop></video>
+                <!---- background video playing on hero section -->
+                <p class="title">New Watches 2025</p>
+                <div class="slogan">
+                    <h2>We Offer It</h2>
+                    <h3>because It’s Worth Every Second.</h3>
+                </div>
+            </div>
+        </div>
+        <div class="timekeepers-intro">
+            <div class="shop-name">
+                <h1>Timekeepers</h1>
+            </div>
+            <div class="about-text">
+                <!--text info about timekeepers-->
+                <p>
+                    Timekeepers, a dynamic e-commerce platform specializing in high-quality watches. A first-year student group at London Metropolitan University, we combine academic excellence with entrepreneurial ambition, bringing a unique vision to the watch industry. Timekeepers is built on a foundation of elegance, precision, and timeless style, reflected in its curated collection and signature green, gold, and navy blue color theme.
+                </p>
+                <p>
+                    With a deep appreciation for craftsmanship and innovation, we aim to redefine how customers experience luxury timepieces online. By prioritizing value, aesthetics, and customer satisfaction, we are turning Timekeepers into a trusted destination for watch enthusiasts and style-conscious buyers alike.
+                </p>
+                <p>
+                    Balancing the demands of academia and business, we exemplified resilience, creativity, and a forward-thinking mindset. Through Timekeepers, we are not only selling watches but also delivering moments that matter, helping customers celebrate time in the most meaningful way.
+                </p>
+            </div>
+        </div>
+        <!-- start of new arrivals -->
+        <div class="new-arrivals fade-in">
+            <div class="arrival-title">
+                <h1>New Arrivals</h1>
+            </div>
+            <div class="slider-container">
+                <div class="slider-wrapper">
+                    <div class="slider-item">
+                        <div class="offers">
+                            <p>-20%</p>
+                        </div>
+                        <div class="image-container">
+                            <img src="images/productimages/watch image 1.png" alt="Slide 1" />
+                        </div>
+                        <div class="name-container">
+                            <p class="watch-name">Classic watch 1</p>
+                        </div>
+                        <div class="button">
+                            <button class="arrival-button" onclick="redirectToProduct('Watch 1 Classic')">View Product</button>
+                        </div>
+                    </div>
+                    <div class="slider-item">
+                        <div class="offers">
+                            <p>-12%</p>
+                        </div>
+                        <div class="image-container">
+                            <img src="images/productimages/watch image 7.png" alt="Slide 2" />
+                        </div>
+                        <div class="name-container">
+                            <p class="watch-name">Watch 2 Budget</p>
+                        </div>
+                        <div class="button">
+                            <button class="arrival-button" onclick="redirectToProduct('Watch 2 Budget')">View Product</button>
+                        </div>
+                    </div>
+                    <div class="slider-item">
+                        <div class="offers">
+                            <p>-40%</p>
+                        </div>
+                        <div class="image-container">
+                            <img src="images/productimages/watch image 12.png" alt="Slide 3" />
+                        </div>
+                        <div class="name-container">
+                            <p class="watch-name">Contemporary 3</p>
+                        </div>
+                        <div class="button">
+                            <button class="arrival-button" onclick="redirectToProduct('Contemporary 3')">View Product</button>
+                        </div>
+                    </div>
+                    <div class="slider-item">
+                        <div class="offers">
+                            <p>-30%</p>
+                        </div>
+                        <div class="image-container">
+                            <img src="images/productimages/watch image 5.png" alt="Slide 4" />
+                        </div>
+                        <div class="name-container">
+                            <p class="watch-name">Watch 2 Premium</p>
+                        </div>
+                        <div class="button">
+                            <button class="arrival-button" onclick="redirectToProduct('Watch 2 Premium')">View Product</button>
+                        </div>
+                    </div>
+                    <div class="slider-item">
+                        <div class="offers">
+                            <p>-27%</p>
+                        </div>
+                        <div class="image-container">
+                            <img src="images/productimages/watch image 10.png" alt="Slide 5" />
+                        </div>
+                        <div class="name-container">
+                            <p class="watch-name">Contemporary 1</p>
+                        </div>
+                        <div class="button">
+                            <button class="arrival-button" onclick="redirectToProduct('Contemporary 1')">View Product</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="slider-buttons">
+                    <button id="prev-Button">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button id="next-Button">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- start of categories -->
+        <div class="collections">
+            <h1>Categories</h1>
+            <div class="categories-card">
+                <div class="card">
+                    <div class="image-box">
+                        <img src="images/homepage/orient-classic.png" alt="classic watches" />
+                    </div>
+                    <div class="name-box">
+                        <h3>Classic</h3>
+                        <p>
+                            Offering classic watches that exude timeless sophistication. Perfect for formal events or professional settings, these watches feature sleek leather straps, polished stainless steel cases, and elegant Roman or Arabic numerals. They are a must-have for individuals who appreciate tradition, craftsmanship, and understated luxury. Whether you're looking for a refined gift or a personal statement piece, our collection of classic watches ensures you always carry an aura of elegance on your wrist.
+                        </p>
+                        <button class="categories-button" onclick="redirectToCategory('Classic')">Go to Categories</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="name-box">
+                        <h3 id="cont-head">Contemporary</h3>
+                        <p id="contemporary">
+                            For those who prefer a fusion of style and technology, our contemporary watches are the perfect choice. Designed with cutting-edge materials, sleek aesthetics, and smart functionalities, these watches cater to modern lifestyles. From minimalist designs to high-tech smartwatches with fitness tracking and notifications, we have options that seamlessly blend fashion with convenience. Whether you're dressing for work, a night out, or casual wear, a contemporary watch from our collection ensures you stay ahead of trends while enjoying advanced features.
+                        </p>
+                        <button class="categories-button cat-1" onclick="redirectToCategory('Contemporary')">Go to Categories</button>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/homepage/contemporary.png" alt="contemporary watches" />
+                    </div>
+                </div>
+                <div class="card" id="sports">
+                    <div class="name-box">
+                        <h3>Sports</h3>
+                        <p id="sp-bx">
+                            If you lead an active lifestyle, our sports watches are engineered for durability, precision, and resilience. Designed for athletes, adventurers, and outdoor enthusiasts, these watches offer features like water resistance, shockproof technology, GPS tracking, and chronographs. Whether you're a swimmer, runner, or mountaineer, our sports watches provide the reliability and toughness needed for extreme conditions. With bold, dynamic designs, these timepieces make a statement while ensuring top-notch performance in any environment.
+                        </p>
+                        <button class="categories-button cat-1" onclick="redirectToCategory('Sports')">Go to Categories</button>
+                    </div>
+                    <div class="image-box">
+                        <img src="images/homepage/sports.png" alt="sports watches" />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end of categories and start of featured -->
+        <div class="featured-container">
+            <div class="featured-title">
+                <h1>Featured Products</h1>
+            </div>
+            <div class="scroll-buttons">
+                <button id="prevButton">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button id="nextButton">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+            <div class="featured-card-holder card">
+                <div class="featured-cards">
+                    <div class="image-card">
+                        <img src="images/homepage/classic watch.png" alt="" />
+                    </div>
+                    <div class="details">
+                        <p>Watch 1 classic</p>
+                        <p id="details">
+                            Experience the epitome of sophistication with the Timekeepers Watch 1 Classic. Designed for those who appreciate elegance and tradition, this timepiece blends premium craftsmanship with a refined aesthetic. Featuring a sleek stainless steel case, a luxurious leather strap, and Roman numeral hour markers, this watch exudes timeless charm. The precision quartz movement ensures impeccable accuracy, making it perfect for formal occasions and professional settings. Whether you're attending a business meeting or a black-tie event, the Timekeepers Watch 1 Classic is the perfect companion for those who value heritage and class.
+                        </p>
+                        <button class="cart" onclick="redirectToProduct('Watch 1 Classic')">View Product</button>
+                    </div>
+                </div>
+                <div class="featured-cards">
+                    <div class="image-card">
+                        <img src="images/homepage/calssic watch 2.png" alt="" />
+                    </div>
+                    <div class="details">
+                        <p>Watch 2 classic</p>
+                        <p id="details">
+                            Experience the epitome of sophistication with the Timekeepers Watch 1 Classic. Designed for those who appreciate elegance and tradition, this timepiece blends premium craftsmanship with a refined aesthetic. Featuring a sleek stainless steel case, a luxurious leather strap, and Roman numeral hour markers, this watch exudes timeless charm. The precision quartz movement ensures impeccable accuracy, making it perfect for formal occasions and professional settings. Whether you're attending a business meeting or a black-tie event, the Timekeepers Watch 1 Classic is the perfect companion for those who value heritage and class.
+                        </p>
+                        <button class="cart" onclick="redirectToProduct('Watch 2 Classic')">View Product</button>
+                    </div>
+                </div>
+                <div class="featured-cards">
+                    <div class="image-card">
+                        <img src="images/homepage/calssic watch 3.png" alt="" />
+                    </div>
+                    <div class="details">
+                        <p>Watch 3 classic</p>
+                        <p id="details">
+                            Experience the epitome of sophistication with the Timekeepers Watch 1 Classic. Designed for those who appreciate elegance and tradition, this timepiece blends premium craftsmanship with a refined aesthetic. Featuring a sleek stainless steel case, a luxurious leather strap, and Roman numeral hour markers, this watch exudes timeless charm. The precision quartz movement ensures impeccable accuracy, making it perfect for formal occasions and professional settings. Whether you're attending a business meeting or a black-tie event, the Timekeepers Watch 1 Classic is the perfect companion for those who value heritage and class.
+                        </p>
+                        <button class="cart" onclick="redirectToProduct('Watch 3 Classic')">View Product</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="footer-section fade-in">
+                <div class="texts">
+                    <h4>TimeKeepers</h4>
+                    <p>Sundarharaicha-4, Morang, Nepal</p>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">Payment Options</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="#">Newsletter</a></li>
+                        <li>
+                            <input style="height: 30px; width: 300px; padding: 20px; border-radius: 10px; border: 1px solid #ccc;" type="email" name="email" placeholder="Enter Your Email Address" required />
+                            <a href="#">Subscribe</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TimeKeepers. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <button class="close-btn" id="closePopup">×</button>
+            <img src="images/homepage/offers.png" alt="Offers and Bonuses" />
+        </div>
+    </div>
+    <script>
+        document.addEventListener("scroll", function () {
+            const name = document.querySelectorAll(".shop-name");
+            const windowHeight = window.innerHeight;
+
+            name.forEach((el) => {
+                const nameTop = el.getBoundingClientRect().top;
+                if (nameTop < windowHeight - 100) {
+                    // Adjust threshold as needed
+                    el.classList.add("visible");
+                } else {
+                    el.classList.remove("visible");
+                }
+            });
+        });
+    </script>
+    <script src="javascript/homescript.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cartItemsCounter = document.querySelector(".cart-items");
+
+            function updateCartCounter() {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartItemsCounter.textContent = totalItems;
+            }
+
+            updateCartCounter(); // Update counter on page load
+
+            // Call this function whenever the cart is updated
+            function saveCart(cart) {
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartCounter(); // Refresh the counter
+            }
+
+            // Example: If you add items to the cart on products.html
+            function addToCart(product) {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const existingProduct = cart.find((item) => item.name === product.name);
+
+                if (existingProduct) {
+                    existingProduct.quantity += 1;
+                } else {
+                    cart.push(product);
+                }
+
+                saveCart(cart);
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cardHolder = document.querySelector(".featured-card-holder");
+            const nextButton = document.getElementById("nextButton");
+            const prevButton = document.getElementById("prevButton");
+            const cardWidth = document.querySelector(".featured-cards").offsetWidth;
+
+            // Scroll to the next set of cards
+            nextButton.addEventListener("click", () => {
+                cardHolder.scrollBy({ left: cardWidth, behavior: "smooth" });
+            });
+
+            // Scroll to the previous set of cards
+            prevButton.addEventListener("click", () => {
+                cardHolder.scrollBy({ left: -cardWidth, behavior: "smooth" });
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const cards = document.querySelectorAll(".card");
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("animate");
+                        } else {
+                            entry.target.classList.remove("animate");
+                        }
+                    });
+                },
+                { threshold: 0.3 }
+            );
+
+            cards.forEach((card) => observer.observe(card));
+        });
+    </script>
+    <script src="javascript/script.js"></script>
+    <script>
+        function redirectToProduct(productName) {
+            const encodedName = encodeURIComponent(productName); // Encode the name for the URL
+            window.location.href = `products.html?name=${encodedName}`;
+        }
+    </script>
+    <script src="javascript/researchscript.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik+Vinyl&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/product/product.css" type="text/css" />
+    <link rel="stylesheet" href="css/style.css" type="text/css" />
+    <link rel="stylesheet" href="css/contact/contact.css" type="text/css" />
+    <title>Timekeepers</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon icon.png" />
+
+    <style>
+        /* Contact Page Styles */
+        .contact-heading {
+            height: 65vh;
+            background-image: url("images/contact.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .contact-foreground {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            color: white;
+            text-shadow: #555 2px 2px 2px;
+            line-height: 40px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .contact-foreground h1 {
+            margin-top: 40px;
+            font-size: 40px;
+            font-family: "Poppins", serif;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .contact-foreground p {
+            font-size: 16px;
+            font-family: "Poppins", serif;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .contact-section-top h2 {
+            margin: 20px 0;
+            font-size: 32px;
+        }
+
+        .contact-section-top p {
+            color: #898989;
+        }
+
+        .contact-info ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .contact-info li {
+            margin: 10px 0;
+        }
+
+        .contact-info .icon {
+            margin-right: 10px;
+        }
+
+        #contact-form {
+            margin-top: 20px;
+        }
+
+        #contact-form input,
+        #contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #contact-form button {
+            background-color: #001219;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .about-product ul {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .about-product li {
+            margin: 10px;
+            flex: 1 1 200px; /* Responsive flex items */
+        }
+
+        footer {
+            margin-top: 20px;
+        }
+
+        footer .footer-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        footer .footer-bottom {
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar -->
+        <header class="header-file">
+            <div class="logo-image">
+                <a href="home.html" class="transition-link">
+                    <img src="images/logo.png" alt="Timekeepers Logo" />
+                </a>
+                <a href="home.html" class="transition-link">
+                    <h1>Timekeepers</h1>
+                </a>
+            </div>
+            <nav>
+                <a href="home.html" class="transition-link">Home</a>
+                <a href="products.html" class="transition-link">Products</a>
+                <a href="blog.html" class="transition-link">Blog</a>
+                <a href="research.html" class="transition-link">Research</a>
+                <a href="about.html" class="transition-link">About</a>
+                <a href="contact.html" class="transition-link" style="color: #004aad">Contact</a>
+                <div class="icons">
+                    <div class="cart-icon">
+                        <a href="cart.html" id="cart-icon" class="transition-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="28px" viewBox="0 -960 960 960" width="28px" fill="#F2ECE8">
+                                <path d="M280-80q-33 0-56.5-23.5T200-160q0-33 23.5-56.5T280-240q33 0 56.5 23.5T360-160q0 33-23.5 56.5T280-80Zm400 0q-33 0-56.5-23.5T600-160q0-33 23.5-56.5T680-240q33 0 56.5 23.5T760-160q0 33-23.5 56.5T680-80ZM246-720l96 200h280l110-200H246Zm-38-80h590q23 0 35 20.5t1 41.5L692-482q-11 20-29.5 31T622-440H324l-44 80h480v80H280q-45 0-68-39.5t-2-78.5l54-98-144-304H40v-80h130l38 80Zm134 280h280-280Z" />
+                            </svg>
+                        </a>
+                        <div class="cart-items">0</div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- End of Navbar -->
+
+        <!-- Contact Heading -->
+        <div class="contact-heading fade-in">
+            <div class="contact-foreground fade-in">
+                <h1>Contact Us</h1>
+                <p>Home > Contact</p>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section-top fade-in">
+            <h2>Get In Touch With Us</h2>
+            <p>
+                For more information about our products and services, feel free to drop us an email. Our staff will always be there to help you. Do not hesitate!
+            </p>
+        </div>
+
+        <!-- Contact Us Body -->
+        <section class="contact-section fade-in">
+            <div class="contact-info fade-in">
+                <ul>
+                    <li>
+                        <i class="icon fa-solid fa-location-dot"></i><b>Address:</b><br />Sundarharaicha-4, Morang, Nepal
+                    </li>
+                    <li>
+                        <i class="icon fa-solid fa-phone"></i><b>Phone:</b><br />9708897705
+                    </li>
+                    <li>
+                        <i class="icon fa-solid fa-clock"></i><b>Working Time:</b><br />Sunday-Friday: 9:00 - 22:00
+                    </li>
+                </ul>
+            </div>
+            <!-- Contact Form -->
+            <div id="contact-form">
+                <form action="https://api.web3forms.com/submit" method="POST" id="form">
+                    <input type="hidden" name="access_key" value="20f3019e-394e-4eba-8cec-f7857ca43be4" />
+                    <label for="name"><b>Your Name</b></label>
+                    <input type="text" name="name" id="name" placeholder="Your full name" required />
+                    <label for="email"><b>Email Address</b></label>
+                    <input type="email" name="email" id="email" placeholder="abc@example.com" required />
+                    <label for="subject"><b>Subject</b></label>
+                    <input type="text" name="subject" id="subject" placeholder="Subject" required />
+                    <label for="message"><b>Message</b></label>
+                    <textarea name="message" id="message" placeholder="Type your message here..." rows="5" required></textarea>
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none" />
+                    <button type="submit">Submit</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- About Product Section -->
+        <div class="about-product fade-in">
+            <ul>
+                <li>
+                    <i class="icon fa-solid fa-trophy"></i><b>High Quality</b><br />Crafted from top materials
+                </li>
+                <li>
+                    <i class="icon fa-solid fa-award"></i><b>Warranty Protection</b><br />Over 2 years
+                </li>
+                <li>
+                    <i class="icon fa-solid fa-hand-holding"></i><b>Free Shipping</b><br />Order over 10k
+                </li>
+                <li>
+                    <i class="icon fa-solid fa-headset"></i><b>24/7 Support</b><br />Dedicated Support
+                </li>
+            </ul>
+        </div>
+
+        <!-- Footer Section -->
+        <footer>
+            <div class="footer-section">
+                <div class="texts">
+                    <h4>TimeKeepers</h4>
+                    <p>Sundarharaicha-4, Morang, Nepal</p>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="research.html">Research</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">Payment Options</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Privacy Policies</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li><a href="#">Newsletter</a></li>
+                        <li>
+                            <input style="height: 30px; width: 300px; padding: 20px; border-radius: 10px; border: 1px solid #ccc;" type="email" name="newsletter-email" placeholder="Enter Your Email Address" required />
+                            <a href="#">Subscribe</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 TimeKeepers. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript for Cart Functionality -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cartItemsCounter = document.querySelector(".cart-items");
+
+            function updateCartCounter() {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartItemsCounter.textContent = totalItems;
+            }
+
+            updateCartCounter(); // Update counter on page load
+
+            // Call this function whenever the cart is updated
+            function saveCart(cart) {
+                localStorage.setItem("cart", JSON.stringify(cart));
+                updateCartCounter(); // Refresh the counter
+            }
+
+            // Example: If you add items to the cart on products.html
+            function addToCart(product) {
+                const cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const existingProduct = cart.find((item) => item.name === product.name);
+
+                if (existingProduct) {
+                    existingProduct.quantity += 1;
+                } else {
+                    cart.push(product);
+                }
+
+                saveCart(cart);
+            }
+        });
+
+        // Reload the page only once
+        window.addEventListener("load", () => {
+            if (!localStorage.getItem("refreshed")) {
+                localStorage.setItem("refreshed", "true"); // Mark the page as refreshed
+                location.reload(); // Reload the page
+            } else {
+                localStorage.removeItem("refreshed"); // Clear the flag after the refresh
+            }
+        });
+    </script>
+
+    <!-- External JavaScript Files -->
+    <script src="javascript/script.js"></script>
+    <script src="javascript/researchscript.js"></script>
+</body>
+</html>
